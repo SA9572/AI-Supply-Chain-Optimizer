@@ -1,0 +1,17 @@
+# render.yaml - quick Render configuration for backend service
+# Update service name and env vars on Render dashboard
+
+services:
+  - type: web
+    name: supply-chain-optimizer-backend
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    envVars:
+      - key: ORS_API_KEY
+        value: ""
+      - key: WEATHER_API_KEY
+        value: ""
+      - key: OPENAI_API_KEY
+        value: ""
+    plan: free

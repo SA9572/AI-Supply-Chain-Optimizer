@@ -1,0 +1,56 @@
+---
+
+## frontend/index.html
+```html
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>SupplyChainOptimizer - Dashboard (dev)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>SupplyChainOptimizer</h1>
+        <p>Dashboard (dev) — minimal frontend. Say "next" to wire full JS interactions.</p>
+    </header>
+
+    <main class="grid">
+        <section class="card" id="forecast-card">
+            <h2>Demand Forecast</h2>
+            <label>Product ID: <input id="product_id" type="text" value="P123" /></label>
+            <label>Days: <input id="days" type="number" value="30" /></label>
+            <button id="btn-forecast">Run Forecast</button>
+            <pre id="forecast-output"></pre>
+        </section>
+
+        <section class="card" id="route-card">
+            <h2>Route Optimization</h2>
+            <label>Depot (lat, lon): <input id="depot" value="12.9716,77.5946" /></label>
+            <label>Stops (lat,lon semicolon): <input id="stops" value="12.98,77.59;12.96,77.60" /></label>
+            <button id="btn-route">Optimize Route</button>
+            <pre id="route-output"></pre>
+        </section>
+
+        <section class="card" id="track-card">
+            <h2>Shipment Tracking</h2>
+            <label>Shipment ID: <input id="shipment_id" type="text" /></label>
+            <button id="btn-track">Get Tracking</button>
+            <pre id="track-output"></pre>
+        </section>
+
+        <section class="card" id="chat-card">
+            <h2>AI Assistant</h2>
+            <textarea id="chat-query" rows="4" placeholder="Ask the agent..."></textarea>
+            <button id="btn-chat">Ask</button>
+            <pre id="chat-output"></pre>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
